@@ -1,0 +1,73 @@
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  transition: background 0.35s, box-shadow 0.35s;
+
+  &.scrolled {
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 2px 24px var(--shadow);
+  }
+}
+
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem; max-width: 1280px; margin: 0 auto;
+}
+
+.logo {
+  display: flex; align-items: center; gap: .5rem;
+  font-size: 1.15rem; font-weight: 800; color: var(--primary);
+  cursor: pointer; letter-spacing: -.3px; flex-shrink: 0;
+  mat-icon { font-size: 1.4rem; }
+}
+
+.desktop-nav {
+  display: flex; gap: .1rem; align-items: center;
+  @media (max-width: 1024px) { display: none; }
+}
+
+.nav-link {
+  color: var(--text-secondary) !important; font-size: .85rem !important;
+  font-weight: 500 !important; padding: .4rem .6rem !important;
+  transition: color .2s;
+  &:hover { color: var(--primary) !important; }
+}
+
+.nav-controls {
+  display: flex; align-items: center; gap: .25rem;
+}
+
+.ctrl-btn {
+  color: var(--text-secondary) !important;
+  &:hover { color: var(--primary) !important; }
+}
+
+.lang-btn {
+  color: var(--primary) !important; font-weight: 700 !important;
+  font-size: .95rem !important; min-width: 40px !important;
+  border: 1px solid var(--primary-border) !important;
+  border-radius: 8px !important; padding: 0 .6rem !important;
+}
+
+.hamburger {
+  color: var(--text-primary) !important;
+  display: none !important;
+  @media (max-width: 1024px) { display: inline-flex !important; }
+}
+
+.mobile-drawer {
+  display: flex; flex-direction: column;
+  background: var(--nav-bg); backdrop-filter: blur(18px);
+  padding: .5rem 1rem 1.25rem;
+  border-top: 1px solid var(--border);
+  @media (min-width: 1025px) { display: none; }
+}
+
+.mobile-link {
+  color: var(--text-primary) !important; font-size: 1rem !important;
+  padding: .75rem 1rem !important; text-align: start !important;
+  width: 100%; justify-content: flex-start !important;
+  &:hover { color: var(--primary) !important; }
+}
+
+.rtl .mobile-link { text-align: end !important; justify-content: flex-end !important; }

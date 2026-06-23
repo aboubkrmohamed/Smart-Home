@@ -1,0 +1,18 @@
+<section id="services" class="services section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ lang.t('What We Offer', 'ما نقدمه') }}</span>
+      <h2>{{ lang.t('Our Services', 'خدماتنا') }}</h2>
+      <p>{{ lang.t('Complete smart home solutions tailored to your needs.', 'حلول منازل ذكية متكاملة مصممة لاحتياجاتك.') }}</p>
+    </div>
+    <div class="cards">
+      @for (s of data.services; track s.en) {
+        <div class="card">
+          <div class="icon-wrap"><mat-icon>{{ s.icon }}</mat-icon></div>
+          <h3>{{ lang.isAr() ? s.ar : s.en }}</h3>
+          <p>{{ lang.isAr() ? s.descAr : s.descEn }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

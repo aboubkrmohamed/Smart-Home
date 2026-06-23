@@ -1,0 +1,49 @@
+<header class="navbar" [class.scrolled]="scrolled()" [class.rtl]="lang.isAr()">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <div class="logo" (click)="scrollTo('#hero')">
+      <mat-icon>home</mat-icon>
+      <span>{{ lang.t('SmartHome', 'سمارت هوم') }}</span>
+    </div>
+
+    <!-- Desktop Links -->
+    <nav class="desktop-nav" aria-label="Main navigation">
+      @for (link of links; track link.anchor) {
+        <button mat-button class="nav-link" (click)="scrollTo(link.anchor)">
+          {{ link.label }}
+        </button>
+      }
+    </nav>
+
+    <!-- Controls -->
+    <div class="nav-controls">
+      <!-- Theme Toggle -->
+      <button mat-icon-button class="ctrl-btn" (click)="theme.toggle()"
+        [matTooltip]="theme.isDark() ? lang.t('Light Mode','الوضع الفاتح') : lang.t('Dark Mode','الوضع الداكن')">
+        <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
+      <!-- Lang Toggle -->
+      <button mat-button class="lang-btn" (click)="lang.toggle()">
+        {{ lang.isAr() ? 'EN' : 'ع' }}
+      </button>
+
+      <!-- Hamburger -->
+      <button mat-icon-button class="hamburger" (click)="toggleMenu()" aria-label="Toggle menu">
+        <mat-icon>{{ menuOpen() ? 'close' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  @if (menuOpen()) {
+    <nav class="mobile-drawer" aria-label="Mobile navigation">
+      @for (link of links; track link.anchor) {
+        <button mat-button class="mobile-link" (click)="scrollTo(link.anchor)">
+          {{ link.label }}
+        </button>
+      }
+    </nav>
+  }
+</header>

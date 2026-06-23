@@ -1,0 +1,20 @@
+<section id="why-us" class="why-us section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ lang.t('Our Advantage', 'ميزتنا') }}</span>
+      <h2>{{ lang.t('Why Choose Us?', 'لماذا تختارنا؟') }}</h2>
+      <p>{{ lang.t('Here\'s what makes us different from the rest.', 'هذا ما يجعلنا مختلفين عن الآخرين.') }}</p>
+    </div>
+    <div class="grid">
+      @for (w of data.whyUs; track w.en) {
+        <div class="item">
+          <div class="icon"><mat-icon>{{ w.icon }}</mat-icon></div>
+          <div class="text">
+            <strong>{{ lang.isAr() ? w.ar : w.en }}</strong>
+            <span>{{ lang.isAr() ? w.descAr : w.descEn }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

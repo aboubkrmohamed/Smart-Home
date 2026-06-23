@@ -1,0 +1,80 @@
+<section id="contact" class="contact section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ lang.t('Get In Touch', 'تواصل معنا') }}</span>
+      <h2>{{ lang.t('Request a Free Consultation', 'اطلب استشارة مجانية') }}</h2>
+      <p>{{ lang.t('Leave your details and we\'ll reach out within 24 hours.', 'اترك بياناتك وسنتواصل معك خلال 24 ساعة.') }}</p>
+    </div>
+
+    <div class="grid">
+      <!-- Info -->
+      <div class="info-col">
+        @for (c of contactItems; track c.labelEn) {
+          <div class="info-row">
+            <div class="info-icon"><mat-icon>{{ c.icon }}</mat-icon></div>
+            <div>
+              <span class="ilabel">{{ lang.isAr() ? c.labelAr : c.labelEn }}</span>
+              <span class="ival">{{ c.val }}</span>
+            </div>
+          </div>
+        }
+        <!-- Map Placeholder -->
+        <div class="map-placeholder">
+          <mat-icon>map</mat-icon>
+          <span>{{ lang.t('Cairo, Egypt', 'القاهرة، مصر') }}</span>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-col">
+        @if (sent()) {
+          <div class="success">
+            <mat-icon>check_circle</mat-icon>
+            <h3>{{ lang.t('Thank You!', 'شكراً لك!') }}</h3>
+            <p>{{ lang.t('We received your message and will contact you soon.', 'استلمنا رسالتك وسنتواصل معك قريباً.') }}</p>
+            <button mat-stroked-button (click)="reset()">{{ lang.t('Send Another', 'أرسل رسالة أخرى') }}</button>
+          </div>
+        } @else {
+          <form (ngSubmit)="submit()" class="form">
+            <mat-form-field appearance="outline" class="field">
+              <mat-label>{{ lang.t('Full Name', 'الاسم الكامل') }}</mat-label>
+              <input matInput [formControl]="form.controls.name" />
+              <mat-icon matSuffix>person</mat-icon>
+              @if (form.controls.name.invalid && form.controls.name.touched) {
+                <mat-error>{{ lang.t('Name is required', 'الاسم مطلوب') }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="field">
+              <mat-label>{{ lang.t('Phone Number', 'رقم الهاتف') }}</mat-label>
+              <input matInput [formControl]="form.controls.phone" type="tel" />
+              <mat-icon matSuffix>phone</mat-icon>
+              @if (form.controls.phone.invalid && form.controls.phone.touched) {
+                <mat-error>{{ lang.t('Valid phone required', 'رقم هاتف صحيح مطلوب') }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="field">
+              <mat-label>{{ lang.t('Email (optional)', 'البريد الإلكتروني (اختياري)') }}</mat-label>
+              <input matInput [formControl]="form.controls.email" type="email" />
+              <mat-icon matSuffix>mail</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="field">
+              <mat-label>{{ lang.t('Tell us about your project', 'أخبرنا عن مشروعك') }}</mat-label>
+              <textarea matInput [formControl]="form.controls.message" rows="4"></textarea>
+              @if (form.controls.message.invalid && form.controls.message.touched) {
+                <mat-error>{{ lang.t('Message is required', 'الرسالة مطلوبة') }}</mat-error>
+              }
+            </mat-form-field>
+
+            <button mat-raised-button type="submit" class="submit-btn" [disabled]="sending()">
+              <mat-icon>{{ sending() ? 'hourglass_empty' : 'send' }}</mat-icon>
+              {{ sending() ? lang.t('Sending...', 'جاري الإرسال...') : lang.t('Send Message', 'إرسال الرسالة') }}
+            </button>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</section>

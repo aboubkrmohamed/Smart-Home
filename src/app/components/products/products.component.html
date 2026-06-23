@@ -1,0 +1,51 @@
+<section id="products" class="products section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ lang.t('What We Install', 'ما نركبه') }}</span>
+      <h2>{{ lang.t('Our Smart Devices', 'أجهزتنا الذكية') }}</h2>
+      <p>{{ lang.t('World-class brands, professionally installed.', 'أفضل الماركات العالمية، تركيب احترافي.') }}</p>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>{{ lang.t('Search devices...', 'ابحث عن جهاز...') }}</mat-label>
+        <input matInput (input)="onSearch($any($event.target).value)" />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid">
+      @for (p of paged(); track p.en) {
+        <div class="card">
+          <div class="icon-box"><mat-icon>{{ p.icon }}</mat-icon></div>
+          <h3>{{ lang.isAr() ? p.ar : p.en }}</h3>
+          <span class="brand">{{ p.brand }}</span>
+        </div>
+      } @empty {
+        <div class="empty">
+          <mat-icon>search_off</mat-icon>
+          <p>{{ lang.t('No devices found', 'لا توجد أجهزة مطابقة') }}</p>
+        </div>
+      }
+    </div>
+
+    <!-- Pagination -->
+    @if (totalPages() > 1) {
+      <div class="pagination">
+        <button mat-icon-button (click)="prevPage()" [disabled]="page() === 0">
+          <mat-icon>{{ lang.isAr() ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+        </button>
+        @for (pg of pages(); track pg) {
+          <button mat-icon-button class="page-btn" [class.active]="page() === pg" (click)="page.set(pg)">
+            {{ pg + 1 }}
+          </button>
+        }
+        <button mat-icon-button (click)="nextPage()" [disabled]="page() === totalPages() - 1">
+          <mat-icon>{{ lang.isAr() ? 'chevron_left' : 'chevron_right' }}</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+</section>

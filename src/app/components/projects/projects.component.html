@@ -1,0 +1,25 @@
+<section id="projects" class="projects section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ lang.t('Our Work', 'أعمالنا') }}</span>
+      <h2>{{ lang.t('Latest Projects', 'أحدث مشاريعنا') }}</h2>
+      <p>{{ lang.t('Real smart homes, real happy clients.', 'منازل ذكية حقيقية، عملاء سعداء حقيقيون.') }}</p>
+    </div>
+    <div class="grid">
+      @for (p of data.projects; track p.titleEn; let i = $index) {
+        <div class="card">
+          <div class="img-placeholder">
+            <mat-icon>{{ icons[i] || 'home' }}</mat-icon>
+            <div class="overlay">
+              <mat-icon>open_in_full</mat-icon>
+            </div>
+          </div>
+          <div class="info">
+            <h3>{{ lang.isAr() ? p.titleAr : p.titleEn }}</h3>
+            <span class="loc"><mat-icon>location_on</mat-icon>{{ p.location }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

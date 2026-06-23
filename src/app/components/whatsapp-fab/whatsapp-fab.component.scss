@@ -1,0 +1,24 @@
+.wa-fab {
+  position: fixed; bottom: 2rem; inset-inline-end: 2rem;
+  z-index: 999; background: #25d366; color: #fff;
+  display: flex; align-items: center; gap: .5rem;
+  padding: .75rem 1.25rem; border-radius: 50px;
+  text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,.4);
+  font-weight: 700; font-size: .9rem;
+  transition: transform .2s, box-shadow .2s;
+
+  &:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 28px rgba(37,211,102,.5); }
+
+  svg { width: 22px; height: 22px; flex-shrink: 0; }
+}
+
+.pulse {
+  position: absolute; top: -3px; inset-inline-end: -3px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #ff4444;
+  &::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: rgba(255,68,68,.4); animation: ripple 1.5s ease-out infinite; }
+}
+
+@keyframes ripple { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.5); opacity: 0; } }
+
+@media (max-width: 480px) { .label { display: none; } .wa-fab { padding: .85rem; border-radius: 50%; } }

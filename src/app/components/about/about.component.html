@@ -1,0 +1,64 @@
+<section id="about" class="about section">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Image Side -->
+      <div class="about-img-wrap">
+        <div class="img-card">
+          <mat-icon class="main-icon">home_work</mat-icon>
+          <div class="float-badge b1">
+            <mat-icon>verified</mat-icon>
+            {{ lang.t('Certified', 'معتمد') }}
+          </div>
+          <div class="float-badge b2">
+            <mat-icon>star</mat-icon>
+            5★ {{ lang.t('Rated', 'تقييم') }}
+          </div>
+        </div>
+        <div class="years-badge">
+          <strong>5+</strong>
+          <span>{{ lang.t('Years of Excellence', 'سنوات من التميز') }}</span>
+        </div>
+      </div>
+
+      <!-- Text Side -->
+      <div class="about-text">
+        <span class="eyebrow">{{ lang.t('Who We Are', 'من نحن') }}</span>
+        <h2>{{ lang.t('Egypt\'s Trusted Smart Home Partner', 'شريكك الموثوق في المنازل الذكية في مصر') }}</h2>
+        <p>
+          {{ lang.t(
+            'We are a leading smart home integration company based in Egypt. Since 2019, we\'ve been bringing intelligence to homes across Cairo and surrounding areas — designing, supplying, and installing full smart home ecosystems tailored to each client\'s lifestyle.',
+            'نحن شركة رائدة في تكامل المنازل الذكية في مصر. منذ 2019، نجعل المنازل أكثر ذكاءً في القاهرة والمناطق المحيطة — نصمم ونوفر ونركب أنظمة المنازل الذكية المتكاملة المصممة خصيصاً لكل عميل.'
+          ) }}
+        </p>
+        <p>
+          {{ lang.t(
+            'From smart lighting and climate control to security cameras and automation hubs — we handle everything from consultation to after-sales support.',
+            'من الإضاءة الذكية والتحكم في المناخ إلى كاميرات الأمن ومراكز الأتمتة — نتولى كل شيء من الاستشارة إلى دعم ما بعد البيع.'
+          ) }}
+        </p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <mat-icon>emoji_events</mat-icon>
+            <div>
+              <strong>{{ lang.t('Our Mission', 'مهمتنا') }}</strong>
+              <span>{{ lang.t('Make smart living accessible to every Egyptian home.', 'جعل الحياة الذكية متاحة لكل منزل مصري.') }}</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <mat-icon>visibility</mat-icon>
+            <div>
+              <strong>{{ lang.t('Our Vision', 'رؤيتنا') }}</strong>
+              <span>{{ lang.t('A future where every home thinks for itself.', 'مستقبل يفكر فيه كل منزل بنفسه.') }}</span>
+            </div>
+          </div>
+        </div>
+
+        <button mat-raised-button class="cta" (click)="scrollTo('#contact')">
+          <mat-icon>phone</mat-icon>
+          {{ lang.t('Talk To Us', 'تحدث معنا') }}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+<section id="testimonials" class="testimonials section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ lang.t('Client Reviews', 'آراء العملاء') }}</span>
+      <h2>{{ lang.t('What Our Clients Say', 'ماذا يقول عملاؤنا') }}</h2>
+    </div>
+
+    <div class="slider">
+      <div class="quote-icon"><mat-icon>format_quote</mat-icon></div>
+      <div class="stars">
+        @for (s of stars(data.testimonials[active()].stars); track $index) {
+          <mat-icon>star</mat-icon>
+        }
+      </div>
+      <p class="quote">{{ lang.isAr() ? data.testimonials[active()].textAr : data.testimonials[active()].text }}</p>
+      <div class="author">
+        <div class="avatar"><mat-icon>person</mat-icon></div>
+        <div>
+          <strong>{{ data.testimonials[active()].name }}</strong>
+          <span>{{ data.testimonials[active()].role }}</span>
+        </div>
+      </div>
+      <div class="controls">
+        <button mat-icon-button (click)="prev()">
+          <mat-icon>{{ lang.isAr() ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+        </button>
+        <div class="dots">
+          @for (d of data.testimonials; track $index) {
+            <span class="dot" [class.active]="active() === $index" (click)="active.set($index)"></span>
+          }
+        </div>
+        <button mat-icon-button (click)="next()">
+          <mat-icon>{{ lang.isAr() ? 'chevron_left' : 'chevron_right' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="brands-section">
+      <p class="brands-label">{{ lang.t('Trusted Brands We Use', 'الماركات التي نثق بها') }}</p>
+      <div class="brands">
+        @for (b of data.brands; track b.name) {
+          <div class="brand-chip">
+            <mat-icon>{{ b.logo }}</mat-icon>
+            <span>{{ b.name }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
